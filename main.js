@@ -1,22 +1,5 @@
 const HashMap = require("./HashMap");
 
-// const dic = new HashMap();
-
-// dic.set("pri", 123);
-// dic.set("sec", 456);
-
-// const pri = dic.get("pri");
-// const sec = dic.get("sec");
-// const size = dic.length();
-
-// console.log({ pri, sec, size });
-
-// dic.remove("pri");
-// dic.remove("sec");
-// dic.clear();
-
-// console.log({ s: dic.length() });
-
 const test = new HashMap();
 
 test.set("apple", "red");
@@ -34,11 +17,11 @@ test.set("jacket", "blue");
 test.set("kite", "pink");
 test.set("lion", "golden");
 
-console.log({ test });
+console.log({ keys: test.keys() });
 
 test.set("apple", "green");
 test.set("grape", "green");
-console.log({ test });
+console.log({ values: test.values() });
 
 console.log(test.get("apple"));
 console.log(test.get("grape"));
@@ -52,7 +35,13 @@ test.set("grape", "red");
 console.log(test.get("apple"));
 console.log(test.get("grape"));
 
-console.log({ test });
+console.log(test.has("apple"));
+console.log(test.has("pen"));
+
+test.remove("grape");
+test.remove("watermelon");
+console.log({ entries: test.entries() });
+
 test.clear();
 
 console.log(test);

@@ -101,6 +101,20 @@ class HashMap {
 
 		return list.at(targetIndex).value;
 	}
+
+	has(key) {
+		return this.buckets.some(bucket => {
+			let currNode = bucket.head;
+			while (currNode !== null) {
+				if (currNode.key === key) {
+					return true;
+				}
+				currNode = currNode.next;
+			}
+			return false;
+		});
+	}
+
 	remove(key) {
 		const hash = this.hash(key);
 		if (hash < 0 || hash >= this.buckets.length) {
@@ -131,12 +145,51 @@ class HashMap {
 		this.buckets = new Array(this.capacity);
 		this.size = 0;
 	}
+
+	keys() {
+		const keys = [];
+
+		this.buckets.forEach(bucket => {
+			let currNode = bucket.head;
+
+			while (currNode !== null) {
+				keys.push(currNode.key);
+				currNode = currNode.next;
+			}
+		});
+
+		return keys;
+	}
+
+	values() {
+		const values = [];
+
+		this.buckets.forEach(bucket => {
+			let currNode = bucket.head;
+
+			while (currNode !== null) {
+				values.push(currNode.value);
+				currNode = currNode.next;
+			}
+		});
+
+		return values;
+	}
+
+	entries() {
+		const entries = [];
+
+		this.buckets.forEach(bucket => {
+			let currNode = bucket.head;
+
+			while (currNode !== null) {
+				entries.push([currNode.key, currNode.value]);
+				currNode = currNode.next;
+			}
+		});
+
+		return entries;
+	}
 }
 
 module.exports = HashMap;
-
-// keys() {}
-
-// values() {}
-
-// entries() {}
