@@ -4,6 +4,7 @@ class HashMap {
 	loadFactor = 0.75;
 	capacity;
 	buckets;
+	size = 0;
 
 	constructor(capacity = 16) {
 		this.capacity = capacity;
@@ -21,6 +22,37 @@ class HashMap {
 		return hashCode;
 	}
 
+	resize() {
+		this.capacity *= 2;
+		const newBuckets = new Array(this.capacity);
+
+		this.buckets.forEach(bucket => {
+			if (bucket === undefined) return;
+
+			let currNode = bucket.head;
+
+			while (currNode !== null) {
+				const hash = this.hash(currNode.key);
+				if (newBuckets[hash] === undefined) {
+					newBuckets[hash] = new LinkedList();
+				}
+
+				const list = newBuckets[hash];
+				const index = list.find(currNode.key);
+
+				if (index === null) {
+					list.append(currNode.key, currNode.value);
+				} else {
+					list.at(index).value = currNode.value;
+				}
+
+				currNode = currNode.next;
+			}
+		});
+
+		this.buckets = newBuckets;
+	}
+
 	set(key, value) {
 		const hash = this.hash(key);
 
@@ -31,15 +63,22 @@ class HashMap {
 		if (this.buckets[hash] === undefined) {
 			this.buckets[hash] = new LinkedList();
 			this.buckets[hash].append(key, value);
+			this.size += 1;
+
+			if (this.size > this.loadFactor * this.capacity) {
+				this.resize();
+			}
 			return;
 		}
-
 		const list = this.buckets[hash];
-
 		const index = list.find(key);
 
 		if (index === null) {
 			list.append(key, value);
+			this.size += 1;
+			if (this.size > this.loadFactor * this.capacity) {
+				this.resize();
+			}
 			return;
 		}
 
@@ -52,9 +91,10 @@ class HashMap {
 			throw new Error("Trying to access index out of bounds");
 		}
 
-		if (this.buckets[hash] === undefined) return null;
-
 		const list = this.buckets[hash];
+
+		if (list === undefined) return null;
+
 		const targetIndex = list.find(key);
 
 		if (targetIndex === null) return null;
@@ -62,20 +102,41 @@ class HashMap {
 		return list.at(targetIndex).value;
 	}
 	remove(key) {
-		return false;
+		const hash = this.hash(key);
+		if (hash < 0 || hash >= this.buckets.length) {
+			throw new Error("Trying to access index out of bounds");
+		}
+
+		const list = this.buckets[hash];
+
+		if (list === undefined) return null;
+
+		const targetIndex = list.find(key);
+
+		if (targetIndex === null) return null;
+
+		const removedValue = list.removeAt(targetIndex);
+		if (removedValue !== null) {
+			this.size -= 1;
+			return removedValue;
+		}
+		return null;
 	}
 
 	length() {
-		return 0;
+		return this.size;
 	}
 
-	clear() {}
-
-	keys() {}
-
-	values() {}
-
-	entries() {}
+	clear() {
+		this.buckets = new Array(this.capacity);
+		this.size = 0;
+	}
 }
 
 module.exports = HashMap;
+
+// keys() {}
+
+// values() {}
+
+// entries() {}

@@ -96,7 +96,7 @@ class LinkedList {
 		let output = "";
 
 		while (currNode !== null) {
-			output += `( ${currNode.value} ) -> `;
+			output += `( ${currNode.key}: ${currNode.value} ) -> `;
 			currNode = currNode.next;
 		}
 
@@ -108,12 +108,12 @@ class LinkedList {
 		if (index < 0 || index > this.size) return null;
 
 		if (index === 0) {
-			this.prepend(value);
+			this.prepend(key, value);
 			return this.head;
 		}
 
 		if (index === this.size) {
-			this.append(value);
+			this.append(key, value);
 			return this.tail;
 		}
 
