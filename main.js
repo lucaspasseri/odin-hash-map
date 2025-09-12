@@ -1,4 +1,5 @@
 const HashMap = require("./HashMap");
+const HashSet = require("./HashSet");
 
 const test = new HashMap();
 
@@ -45,3 +46,11 @@ console.log({ entries: test.entries() });
 test.clear();
 
 console.log(test);
+
+const test2 = new HashSet();
+
+test2.set("123");
+test2.set(1234);
+console.log(test2.keys());
+test2.set("abc");
+console.log(test2.has("abc"), test2.has("abcd"));

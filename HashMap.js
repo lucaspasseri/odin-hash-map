@@ -52,7 +52,6 @@ class HashMap {
 
 		this.buckets = newBuckets;
 	}
-
 	set(key, value) {
 		const hash = this.hash(key);
 
@@ -60,29 +59,29 @@ class HashMap {
 			throw new Error("Trying to access index out of bounds");
 		}
 
-		if (this.buckets[hash] === undefined) {
+		if (!this.buckets[hash]) {
 			this.buckets[hash] = new LinkedList();
-			this.buckets[hash].append(key, value);
-			this.size += 1;
-
-			if (this.size > this.loadFactor * this.capacity) {
-				this.resize();
-			}
-			return;
 		}
+
 		const list = this.buckets[hash];
 		const index = list.find(key);
 
 		if (index === null) {
 			list.append(key, value);
 			this.size += 1;
-			if (this.size > this.loadFactor * this.capacity) {
-				this.resize();
-			}
-			return;
+			this.checkResize();
+			return null;
+		} else {
+			const oldValue = list.at(index).value;
+			list.at(index).value = value;
+			return oldValue;
 		}
+	}
 
-		list.at(index).value = value;
+	checkResize() {
+		if (this.size > this.loadFactor * this.capacity) {
+			this.resize();
+		}
 	}
 
 	get(key) {
